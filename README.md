@@ -1,194 +1,280 @@
-# MERN Task Manager
+# Task Management System
 
-A MERN application for basic tasks management.
-![image](https://user-images.githubusercontent.com/86913048/227101123-f8a35258-9c21-4479-86e8-055659ab75e2.png)
+A full-stack Task Management application built using the MERN stack. The application allows users to register, log in securely, and efficiently manage their daily tasks through a clean and responsive interface.
 
-## Table of Contents
-
-- [Features](#features)
-- [Tools and Technologies](#tools-and-technologies)
-- [Dependencies](#dependencies)
-- [Dev-dependencies](#dev-dependencies)
-- [Prerequisites](#prerequisites)
-- [Installation and setup](#installation-and-setup)
-- [Backend API](#backend-api)
-- [frontend pages](#frontend-pages)
-- [npm scripts](#npm-scripts)
-- [Useful Links](#useful-links)
-- [Contact](#contact)
+---
 
 ## Features
 
-### User-side features
+### Authentication
 
-- Signup
-- Login
-- Logout
-- Add tasks
-- View tasks
-- Update tasks
-- Delete tasks
+* User registration
+* Secure user login
+* JWT-based authentication
+* Protected routes
+* User logout
 
-### Developer-side features
+### Task Management
 
-- Toasts for success and error messages
-- Form validations in frontend and backend
-- Fully Responsive Navbar
-- Token based Authentication
-- Use of 404 page for wrong urls
-- Relevant redirects
-- Global user state using Redux
-- Custom Loaders
-- Use of layout component for pages
-- Use of theme colors
-- No external CSS files needed (made using Tailwind CSS)
-- Usage of Tooltips
-- Dynamic document titles
-- Redirect to previous page after login
-- Use of various React hooks
-- Custom hook also used (useFetch)
-- Routes protection
-- Middleware for verifying the user in backend
-- Use of different HTTP status codes for sending responses
-- Standard pratices followed
+* Create new tasks
+* Update existing tasks
+* Delete tasks
+* Mark tasks as completed or pending
+* View all tasks
+* Organize tasks efficiently
 
-## Tools and Technologies
+### User Interface
 
-- HTML
-- CSS
-- Javascript
-- Tailwind CSS
-- Node.js
-- Express.js
-- React
-- Redux
-- Mongodb
+* Responsive design
+* Clean and modern UI
+* Toast notifications
+* Fast client-side routing using React Router
 
-## Dependencies
+---
 
-Following are the major dependencies of the project:
+## Tech Stack
 
-- axios
-- react
-- react-dom
-- react-redux
-- react-router-dom
-- react-toastify
-- redux
-- redux-thunk
-- bcrypt
-- cors
-- dotenv
-- express
-- jsonwebtoken
-- mongoose
+### Frontend
 
-## Dev-dependencies
+* React.js
+* React Router DOM
+* Redux
+* Redux Thunk
+* Axios
+* React Toastify
+* Tailwind CSS
 
-Following are the major dev-dependencies of the project:
+### Backend
 
-- nodemon
-- concurrently
+* Node.js
+* Express.js
+* MongoDB
+* Mongoose
+* JWT Authentication
+* bcrypt
 
-## Prerequisites
+---
 
-- Node.js must be installed on the system.
-- You should have a MongoDB database.
-- You should have a code editor (preferred: VS Code)
+## Project Structure
 
-## Installation and Setup
+```
+task-manager/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   └── ...
+│
+├── backend/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── config/
+│   ├── package.json
+│   └── server.js
+│
+└── README.md
+```
 
-1. Install all the dependencies
+---
 
-   ```sh
-   npm run install-all
-   ```
+## Installation
 
-2. Create a file named ".env" inside the backend folder. Add data from .env.example file and substitute your credentials there.
+### 1. Clone the repository
 
-3. Start the application
+```bash
+git clone https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY.git
+```
 
-   ```sh
-   npm run dev
-   ```
+### 2. Navigate to the project
 
-4. Go to http://localhost:3000
+```bash
+cd task-manager
+```
 
-## Backend API
+---
 
-<pre>
-- POST     /api/auth/signup
-- POST     /api/auth/login
-- GET      /api/tasks
-- GET      /api/tasks/:taskId
-- POST     /api/tasks
-- PUT      /api/tasks/:taskId
-- DELETE   /api/tasks/:taskId
-- GET      /api/profile
-</pre>
+## Backend Setup
 
-## Frontend pages
+Navigate to the backend folder.
 
-<pre>
-- /                 Home Screen (Public home page for guests and private dashboard (tasks) for logged-in users)
-- /signup           Signup page
-- /login            Login page
-- /tasks/add        Add new task
-- /tasks/:taskId    Edit a task
-</pre>
+```bash
+cd backend
+```
 
-## npm scripts
+Install dependencies.
 
-At root:
+```bash
+npm install
+```
 
-- `npm run dev`: Starts both backend and frontend
-- `npm run dev-server`: Starts only backend
-- `npm run dev-client`: Starts only frontend
-- `npm run install-all`: Installs all dependencies and dev-dependencies required at root, at frontend and at backend.
+Create a `.env` file.
 
-Inside frontend folder:
+Example:
 
-- `npm start`: Starts frontend in development mode
-- `npm run build`: Builds the frontend for production to the build folder
-- `npm test`: Launches the test runner in the interactive watch mode
-- `npm run eject`: This will remove the single build dependency from the frontend.
+```env
+PORT=5000
+MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
+JWT_SECRET=YOUR_SECRET_KEY
+```
 
-Inside backend folder:
+Run the backend server.
 
-- `npm run dev`: Starts backend using nodemon.
-- `npm start`: Starts backend without nodemon.
+```bash
+npm start
+```
 
-## Useful Links
+or
 
-- This project
+```bash
+npm run dev
+```
 
-  - Github Repo: https://github.com/aayush301/MERN-task-manager
+The backend will run on:
 
-- Official Docs
+```
+http://localhost:5000
+```
 
-  - Reactjs docs: https://reactjs.org/docs/getting-started.html
-  - npmjs docs: https://docs.npmjs.com/
-  - Mongodb docs: https://docs.mongodb.com/manual/introduction/
-  - Github docs: https://docs.github.com/en/get-started/quickstart/hello-world
+---
 
-- Youtube tutorials
+## Frontend Setup
 
-  - Expressjs: https://youtu.be/L72fhGm1tfE
-  - React: https://youtu.be/EHTWMpD6S_0
-  - Redux: https://youtu.be/1oU_YGhT7ck
+Open another terminal.
 
-- Download links
+Navigate to the frontend folder.
 
-  - Nodejs download: https://nodejs.org/
-  - VS Code download: https://code.visualstudio.com/
+```bash
+cd frontend
+```
 
-- Cheatsheets
-  - Git cheatsheet: https://education.github.com/git-cheat-sheet-education.pdf
-  - VS Code keyboard shortcuts: https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf
-  - CSS Selectors Cheatsheet: https://frontend30.com/css-selectors-cheatsheet/
+Install dependencies.
 
-## Contact
+```bash
+npm install
+```
 
-- Email: aayush5521186@gmail.com
-- Linkedin: https://www.linkedin.com/in/aayush12/
-# task-manager-website
+Start the React application.
+
+```bash
+npm start
+```
+
+The frontend will run on:
+
+```
+http://localhost:3000
+```
+
+---
+
+## Environment Variables
+
+Backend `.env`
+
+```env
+PORT=5000
+MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
+JWT_SECRET=YOUR_SECRET_KEY
+```
+
+Frontend `.env` (if applicable)
+
+```env
+REACT_APP_API_URL=http://localhost:5000
+```
+
+For production:
+
+```env
+REACT_APP_API_URL=https://your-backend-url.onrender.com
+```
+
+---
+
+## API Overview
+
+### Authentication
+
+* POST `/api/auth/register`
+* POST `/api/auth/login`
+* POST `/api/auth/logout`
+
+### Tasks
+
+* GET `/api/tasks`
+* POST `/api/tasks`
+* PUT `/api/tasks/:id`
+* DELETE `/api/tasks/:id`
+
+---
+
+## Deployment
+
+### Frontend
+
+The frontend can be deployed on:
+
+* Vercel
+* Netlify
+
+### Backend
+
+The backend can be deployed on:
+
+* Render
+* Railway
+
+### Database
+
+MongoDB Atlas is used as the cloud database.
+
+---
+
+## Future Improvements
+
+* Task categories
+* Task priorities
+* Due dates
+* Search functionality
+* Task filtering
+* Dark mode
+* Drag-and-drop task organization
+* Email notifications
+* User profile management
+* Team collaboration
+* File attachments
+* Activity history
+
+---
+
+## Learning Outcomes
+
+This project demonstrates practical knowledge of:
+
+* React.js
+* Express.js
+* MongoDB
+* REST APIs
+* JWT Authentication
+* Redux State Management
+* CRUD Operations
+* API Integration
+* Client-Server Architecture
+* Full-Stack Web Development
+
+---
+
+## Author
+
+**Prakash Singh**
+
+GitHub: https://github.com/prakash97190
+
+---
+
+## License
+
+This project is intended for educational and portfolio purposes.
